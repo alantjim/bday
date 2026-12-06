@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <meta name="description" content="A cinematic collection of memories from 2022 to 2026.">
+  <title>Our Memories — Project: Her</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090807;
+      --ink-soft: #100e0d;
+      --wine: #3a151b;
+      --gold: #d7b77d;
+      --gold-bright: #f0d7a4;
+      --rose: #bd8277;
+      --cream: #f3ede3;
+      --muted: #a9a097;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--ink); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 5px; }
+    ::selection { color: var(--ink); background: var(--gold-bright); }
+
+    #embers {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .63;
+    }
+    main { position: relative; z-index: 1; }
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(calc(100% - 48px), var(--page-width));
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+      border-bottom: 1px solid rgba(243,237,227,.12);
+    }
+    .brand {
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: .9rem;
+      letter-spacing: .18em;
+      text-decoration: none;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(243,237,227,.72);
+      font-size: .59rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .25s ease;
+    }
+    .back-link:hover { color: var(--gold-bright); }
+    .back-link span { color: var(--gold); font-size: 1rem; }
+
+    .intro {
+      position: relative;
+      display: grid;
+      min-height: min(450px, 60svh);
+      place-items: center;
+      overflow: hidden;
+      padding: 66px 24px 80px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .intro::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 65%, rgba(86,35,38,.32), transparent 56%),
+        linear-gradient(180deg, rgba(9,8,7,.2), #090807);
+      content: "";
+    }
+    .intro-content { width: min(100%, 800px); animation: arrive .95s cubic-bezier(.2,.7,.2,1) both; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+      content: "";
+    }
+    .eyebrow::after { transform: rotate(180deg); }
+    h1 {
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(3.1rem, 9.5vw, 7rem);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.05;
+      text-shadow: 0 0 50px rgba(215,183,125,.13);
+    }
+    h1 em { color: var(--gold-bright); font-weight: 400; }
+    .intro-copy {
+      margin: 21px auto 0;
+      color: rgba(243,237,227,.74);
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2.4vw, 1.3rem);
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .intro-rule {
+      display: block;
+      width: 1px;
+      height: 43px;
+      margin: 31px auto 0;
+      background: linear-gradient(var(--gold), transparent);
+      opacity: .78;
+    }
+
+    .museum {
+      width: min(calc(100% - 48px), var(--page-width));
+      margin: 0 auto;
+      padding: 10px 0 112px;
+    }
+    .year-heading-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 22px;
+      margin: 0 0 35px;
+    }
+    .year-heading-row .eyebrow { margin-bottom: 12px; }
+    .year-title {
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    .year-number {
+      display: inline-block;
+      color: var(--gold-bright);
+      font-style: italic;
+      font-variant-numeric: lining-nums;
+    }
+    .year-number.is-changing { animation: year-flip .55s cubic-bezier(.2,.7,.2,1) both; }
+    .gallery-count {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: .62rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .year-selector {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+    .year-card {
+      position: relative;
+      display: flex;
+      min-height: 128px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 17px 18px;
+      overflow: hidden;
+      border: 1px solid rgba(215,183,125,.19);
+      background:
+        linear-gradient(140deg, rgba(255,255,255,.035), transparent 70%),
+        rgba(18,14,13,.58);
+      color: var(--cream);
+      cursor: pointer;
+      text-align: left;
+      transition: transform .35s ease, border-color .35s ease, background .35s ease, box-shadow .35s ease;
+    }
+    .year-card::after {
+      position: absolute;
+      right: -25px;
+      bottom: -44px;
+      width: 95px;
+      height: 95px;
+      border: 1px solid rgba(215,183,125,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(215,183,125,.025);
+      content: "";
+      transition: transform .5s ease;
+    }
+    .year-card:hover, .year-card[aria-pressed="true"] {
+      border-color: rgba(215,183,125,.64);
+      background:
+        linear-gradient(140deg, rgba(115,49,49,.33), transparent 78%),
+        rgba(24,16,15,.9);
+      box-shadow: 0 14px 35px rgba(0,0,0,.24), inset 0 0 25px rgba(215,183,125,.035);
+      transform: translateY(-4px);
+    }
+    .year-card:hover::after, .year-card[aria-pressed="true"]::after { transform: scale(1.25); }
+    .year-card-number {
+      position: relative;
+      z-index: 1;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
+    .year-card-note {
+      position: relative;
+      z-index: 1;
+      color: rgba(243,237,227,.55);
+      font-size: .56rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .memory-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: start;
+      gap: 27px 22px;
+      transition: opacity .25s ease, filter .25s ease, transform .25s ease;
+    }
+    .memory-gallery.is-changing {
+      opacity: 0;
+      filter: blur(4px);
+      transform: translateY(12px);
+    }
+    .memory-card {
+      position: relative;
+      grid-column: span 3;
+      min-width: 0;
+      padding: 9px 9px 16px;
+      border: 1px solid rgba(239,222,194,.13);
+      background: linear-gradient(145deg, #f3eee5, #e4d8c8);
+      box-shadow: 0 21px 50px rgba(0,0,0,.37);
+      color: #382d26;
+      cursor: zoom-in;
+      text-align: left;
+      transform: perspective(950px) rotateY(var(--turn, 0deg)) rotate(var(--tilt, 0deg));
+      transition: transform .45s cubic-bezier(.2,.75,.2,1), box-shadow .45s ease, opacity .4s ease;
+      animation: card-arrive .68s cubic-bezier(.2,.7,.2,1) both;
+      animation-delay: var(--delay, 0ms);
+    }
+    .memory-card:nth-child(1) { grid-column: 1 / span 4; --tilt: -1.6deg; --turn: -1deg; margin-top: 15px; }
+    .memory-card:nth-child(2) { grid-column: 5 / span 3; --tilt: 1.8deg; --turn: 1deg; margin-top: 57px; }
+    .memory-card:nth-child(3) { grid-column: 9 / span 4; --tilt: -1.2deg; --turn: -1deg; margin-top: 2px; }
+    .memory-card:nth-child(4) { grid-column: 4 / span 5; --tilt: 1.3deg; --turn: 1deg; margin-top: 23px; }
+    .memory-card:hover, .memory-card:focus-visible {
+      z-index: 2;
+      box-shadow: 0 30px 65px rgba(0,0,0,.52), 0 0 35px rgba(215,183,125,.14);
+      transform: perspective(950px) rotateY(0) translateY(-8px) rotate(0) scale(1.025);
+    }
+    .memory-image {
+      display: block;
+      width: 100%;
+      height: clamp(220px, 34vw, 415px);
+      object-fit: cover;
+      background: #211b17;
+      filter: saturate(.91) contrast(1.02);
+      transition: filter .45s ease;
+    }
+    .memory-card:nth-child(2) .memory-image { height: clamp(200px, 29vw, 355px); }
+    .memory-card:nth-child(3) .memory-image { height: clamp(245px, 36vw, 445px); }
+    .memory-card:nth-child(4) .memory-image { height: clamp(215px, 31vw, 380px); }
+    .memory-card:hover .memory-image { filter: saturate(1.06) contrast(1.04); }
+    .memory-caption {
+      display: block;
+      min-height: 38px;
+      padding: 12px 3px 0;
+      color: #55483d;
+      font-family: var(--serif);
+      font-size: .88rem;
+      font-style: italic;
+      line-height: 1.45;
+    }
+    .memory-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 7px;
+      color: #8d7965;
+      font-family: var(--sans);
+      font-size: .52rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .gallery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 47px 0 0;
+      color: rgba(243,237,227,.43);
+      font-size: .59rem;
+      letter-spacing: .17em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .gallery-footer::before, .gallery-footer::after {
+      width: 29px;
+      height: 1px;
+      background: rgba(215,183,125,.5);
+      content: "";
+    }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) 58px;
+      align-items: center;
+      justify-items: center;
+      gap: 8px;
+      padding: 58px 20px 28px;
+      background: rgba(5,4,4,.95);
+      opacity: 0;
+      visibility: hidden;
+      backdrop-filter: blur(15px);
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .viewer.is-open { opacity: 1; visibility: visible; }
+    body.viewer-open { overflow: hidden; }
+    .viewer-figure {
+      display: grid;
+      max-width: min(100%, 1050px);
+      max-height: 100%;
+      grid-template-rows: minmax(0, 1fr) auto;
+      justify-items: center;
+      gap: 13px;
+      margin: 0;
+    }
+    .viewer-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100svh - 140px);
+      object-fit: contain;
+      box-shadow: 0 25px 100px rgba(0,0,0,.6);
+    }
+    .viewer-caption {
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      text-align: center;
+    }
+    .viewer-count {
+      margin-left: 13px;
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: .63rem;
+      font-style: normal;
+      letter-spacing: .14em;
+    }
+    .viewer-close {
+      position: absolute;
+      top: 17px;
+      right: 22px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(243,237,227,.25);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 1.4rem;
+    }
+    .viewer-arrow {
+      display: grid;
+      width: 47px;
+      height: 47px;
+      place-items: center;
+      border: 1px solid rgba(243,237,227,.25);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 1.35rem;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .viewer-close:hover, .viewer-arrow:hover { border-color: var(--gold); color: var(--gold-bright); }
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 24px 20px;
+      border-top: 1px solid rgba(243,237,227,.08);
+      color: rgba(243,237,227,.39);
+      font-size: .58rem;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--gold-bright); }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes card-arrive {
+      from { opacity: 0; transform: perspective(950px) translateY(24px) rotateX(5deg) rotate(var(--tilt, 0deg)); }
+      to { opacity: 1; transform: perspective(950px) rotateY(var(--turn, 0deg)) rotate(var(--tilt, 0deg)); }
+    }
+    @keyframes year-flip {
+      0% { opacity: .25; transform: translateY(8px) rotateX(-15deg); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0); }
+    }
+
+    @media (max-width: 760px) {
+      .topbar { width: calc(100% - 38px); min-height: 66px; }
+      .intro { min-height: 385px; min-height: 48svh; padding-top: 58px; }
+      .museum { width: calc(100% - 38px); padding-top: 0; padding-bottom: 86px; }
+      .year-heading-row { align-items: start; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+      .gallery-count { margin: 0; }
+      .year-selector { gap: 8px; margin-bottom: 46px; }
+      .year-card { min-height: 105px; padding: 13px 10px; }
+      .year-card-note { font-size: .46rem; letter-spacing: .06em; }
+      .memory-gallery { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 20px 14px; }
+      .memory-card:nth-child(1) { grid-column: 1 / span 3; margin-top: 0; }
+      .memory-card:nth-child(2) { grid-column: 4 / span 3; margin-top: 28px; }
+      .memory-card:nth-child(3) { grid-column: 1 / span 3; margin-top: 4px; }
+      .memory-card:nth-child(4) { grid-column: 4 / span 3; margin-top: 30px; }
+      .memory-image, .memory-card:nth-child(n) .memory-image { height: clamp(185px, 49vw, 330px); }
+      .memory-caption { font-size: .77rem; }
+      .memory-meta { font-size: .45rem; letter-spacing: .07em; }
+      .viewer { grid-template-columns: 42px minmax(0,1fr) 42px; gap: 5px; padding-right: 9px; padding-left: 9px; }
+      .viewer-arrow { width: 38px; height: 38px; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: .8rem; }
+      .back-link { gap: 6px; font-size: .51rem; letter-spacing: .08em; }
+      .intro { min-height: 355px; min-height: 47svh; }
+      .eyebrow { font-size: .53rem; letter-spacing: .22em; }
+      .year-selector { gap: 5px; }
+      .year-card { min-height: 91px; padding: 10px 7px; }
+      .year-card-number { font-size: 1.25rem; }
+      .year-card-note { max-width: 52px; font-size: .4rem; line-height: 1.4; }
+      .memory-gallery { gap: 17px 9px; }
+      .memory-card { padding: 6px 6px 11px; }
+      .memory-image, .memory-card:nth-child(n) .memory-image { height: clamp(155px, 47vw, 205px); }
+      .memory-caption { min-height: 46px; padding-top: 9px; font-size: .68rem; }
+      .memory-meta { font-size: .39rem; letter-spacing: .035em; }
+      .gallery-footer { font-size: .49rem; letter-spacing: .1em; }
+      .viewer { grid-template-columns: 34px minmax(0,1fr) 34px; }
+      .viewer-arrow { width: 31px; height: 31px; font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <main>
+    <nav class="topbar" aria-label="Page navigation">
+      <a class="brand" href="bdayweb.html">P: HER</a>
+      <a class="back-link" href="bdayweb.html"><span aria-hidden="true">←</span> Back to birthday experience</a>
+    </nav>
+
+    <header class="intro">
+      <div class="intro-content">
+        <p class="eyebrow">The years that made us</p>
+        <h1>OUR <em>MEMORIES</em></h1>
+        <p class="intro-copy">Every year gave us memories. Every memory gave us a story.</p>
+        <span class="intro-rule" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <section class="museum" aria-labelledby="yearTitle">
+      <div class="year-heading-row">
+        <div>
+          <p class="eyebrow">Choose a chapter</p>
+          <h2 class="year-title" id="yearTitle">A year in <span class="year-number" id="yearNumber">2022</span></h2>
+        </div>
+        <p class="gallery-count" id="galleryCount" aria-live="polite">4 photographs · chapter 01 / 05</p>
+      </div>
+
+      <div class="year-selector" role="group" aria-label="Choose a memory year">
+        <button class="year-card" type="button" data-year="2022" aria-pressed="true">
+          <span class="year-card-number">2022</span><span class="year-card-note">Where it began</span>
+        </button>
+        <button class="year-card" type="button" data-year="2023" aria-pressed="false">
+          <span class="year-card-number">2023</span><span class="year-card-note">Growing together</span>
+        </button>
+        <button class="year-card" type="button" data-year="2024" aria-pressed="false">
+          <span class="year-card-number">2024</span><span class="year-card-note">Moments in bloom</span>
+        </button>
+        <button class="year-card" type="button" data-year="2025" aria-pressed="false">
+          <span class="year-card-number">2025</span><span class="year-card-note">A little more us</span>
+        </button>
+        <button class="year-card" type="button" data-year="2026" aria-pressed="false">
+          <span class="year-card-number">2026</span><span class="year-card-note">All the way here</span>
+        </button>
+      </div>
+
+      <div class="memory-gallery" id="memoryGallery" aria-label="Photographs from the selected year">
+        <button class="memory-card" type="button" data-index="0" style="--delay: 0ms" aria-label="Expand photograph 1 from 2022">
+          <img class="memory-image" src="2022/2022IMG_1.jpeg" alt="Memory from 2022, photograph 1" fetchpriority="high">
+          <span class="memory-caption">A little moment from 2022</span>
+          <span class="memory-meta"><span>Keep this memory</span><span>01 / 04</span></span>
+        </button>
+        <button class="memory-card" type="button" data-index="1" style="--delay: 90ms" aria-label="Expand photograph 2 from 2022">
+          <img class="memory-image" src="2022/2022IMG_2.jpeg" alt="Memory from 2022, photograph 2" loading="lazy" decoding="async">
+          <span class="memory-caption">One for the keepsake box</span>
+          <span class="memory-meta"><span>Made of little things</span><span>02 / 04</span></span>
+        </button>
+        <button class="memory-card" type="button" data-index="2" style="--delay: 180ms" aria-label="Expand photograph 3 from 2022">
+          <img class="memory-image" src="2022/2022IMG_3.jpeg" alt="Memory from 2022, photograph 3" loading="lazy" decoding="async">
+          <span class="memory-caption">A day worth remembering</span>
+          <span class="memory-meta"><span>Just like this</span><span>03 / 04</span></span>
+        </button>
+        <button class="memory-card" type="button" data-index="3" style="--delay: 270ms" aria-label="Expand photograph 4 from 2022">
+          <img class="memory-image" src="2022/2022IMG_4.jpeg" alt="Memory from 2022, photograph 4" loading="lazy" decoding="async">
+          <span class="memory-caption">And a story still unfolding</span>
+          <span class="memory-meta"><span>More to come</span><span>04 / 04</span></span>
+        </button>
+      </div>
+      <p class="gallery-footer">Every photograph, a page in our story</p>
+    </section>
+  </main>
+  <footer>Project: Her · <a href="bdayweb.html">Back to birthday experience</a></footer>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Memory photo viewer" aria-hidden="true">
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="Close photo viewer">×</button>
+    <button class="viewer-arrow" id="viewerPrev" type="button" aria-label="Previous photograph">‹</button>
+    <figure class="viewer-figure">
+      <img class="viewer-image" id="viewerImage" alt="">
+      <figcaption class="viewer-caption"><span id="viewerCaption"></span><span class="viewer-count" id="viewerCount"></span></figcaption>
+    </figure>
+    <button class="viewer-arrow" id="viewerNext" type="button" aria-label="Next photograph">›</button>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const years = [2022, 2023, 2024, 2025, 2026];
+      const chapterNumbers = { 2022: "01", 2023: "02", 2024: "03", 2025: "04", 2026: "05" };
+      const captions = [
+        "A little moment from {year}",
+        "One for the keepsake box",
+        "A day worth remembering",
+        "And a story still unfolding"
+      ];
+      const notes = [
+        ["Where it began", "Growing together", "Moments in bloom", "A little more us", "All the way here"],
+        ["Made of little things", "Always a favourite", "The world, a little brighter", "A moment to keep"],
+        ["Just like this", "An ordinary day, made lovely", "Our own little world", "Happiness, right here"],
+        ["More to come", "Here, with you", "Another page of us", "For all the days ahead"]
+      ];
+      const gallery = document.getElementById("memoryGallery");
+      const cards = Array.from(gallery.querySelectorAll(".memory-card"));
+      const yearNumber = document.getElementById("yearNumber");
+      const galleryCount = document.getElementById("galleryCount");
+      const yearButtons = Array.from(document.querySelectorAll(".year-card"));
+      const viewer = document.getElementById("viewer");
+      const viewerImage = document.getElementById("viewerImage");
+      const viewerCaption = document.getElementById("viewerCaption");
+      const viewerCount = document.getElementById("viewerCount");
+      const viewerClose = document.getElementById("viewerClose");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let selectedYear = 2022;
+      let transitionToken = 0;
+      let activePhoto = 0;
+      let previouslyFocused = null;
+
+      function selectYear(year) {
+        if (!years.includes(year) || year === selectedYear) return;
+        selectedYear = year;
+        transitionToken += 1;
+        const token = transitionToken;
+        const yearIndex = years.indexOf(year);
+
+        yearButtons.forEach(function (button) {
+          button.setAttribute("aria-pressed", String(Number(button.dataset.year) === year));
+        });
+        gallery.classList.add("is-changing");
+        yearNumber.classList.remove("is-changing");
+
+        window.setTimeout(function () {
+          if (token !== transitionToken) return;
+          yearNumber.textContent = String(year);
+          cards.forEach(function (card, index) {
+            const image = card.querySelector(".memory-image");
+            const caption = card.querySelector(".memory-caption");
+            const cardNote = card.querySelector(".memory-meta span:first-child");
+            const number = index + 1;
+            image.src = year + "/" + year + "IMG_" + number + ".jpeg";
+            image.alt = "Memory from " + year + ", photograph " + number;
+            image.loading = number === 1 ? "eager" : "lazy";
+            caption.textContent = (index === 0 ? captions[index].replace("{year}", year) : captions[index]);
+            cardNote.textContent = notes[index][yearIndex];
+            card.setAttribute("aria-label", "Expand photograph " + number + " from " + year);
+            card.querySelector(".memory-meta span:last-child").textContent = String(number).padStart(2, "0") + " / 04";
+            card.style.setProperty("--delay", (reducedMotion ? 0 : index * 90) + "ms");
+            card.style.animation = "none";
+            void card.offsetWidth;
+            card.style.animation = "";
+          });
+          galleryCount.textContent = "4 photographs · chapter " + chapterNumbers[year] + " / 05";
+          yearNumber.classList.add("is-changing");
+          requestAnimationFrame(function () { gallery.classList.remove("is-changing"); });
+        }, reducedMotion ? 0 : 240);
+      }
+
+      yearButtons.forEach(function (button) {
+        button.addEventListener("click", function () { selectYear(Number(button.dataset.year)); });
+      });
+
+      function showPhoto(index) {
+        activePhoto = (index + cards.length) % cards.length;
+        const card = cards[activePhoto];
+        const image = card.querySelector(".memory-image");
+        viewerImage.src = image.src;
+        viewerImage.alt = image.alt;
+        viewerCaption.textContent = card.querySelector(".memory-caption").textContent;
+        viewerCount.textContent = String(activePhoto + 1).padStart(2, "0") + " / 04 · " + selectedYear;
+      }
+      function openViewer(index) {
+        previouslyFocused = document.activeElement;
+        showPhoto(index);
+        viewer.classList.add("is-open");
+        viewer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("viewer-open");
+        viewerClose.focus();
+      }
+      function closeViewer() {
+        viewer.classList.remove("is-open");
+        viewer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("viewer-open");
+        if (previouslyFocused && typeof previouslyFocused.focus === "function") previouslyFocused.focus();
+      }
+      cards.forEach(function (card, index) {
+        card.addEventListener("click", function () { openViewer(index); });
+      });
+      viewerClose.addEventListener("click", closeViewer);
+      document.getElementById("viewerPrev").addEventListener("click", function () { showPhoto(activePhoto - 1); });
+      document.getElementById("viewerNext").addEventListener("click", function () { showPhoto(activePhoto + 1); });
+      viewer.addEventListener("click", function (event) {
+        if (event.target === viewer) closeViewer();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (!viewer.classList.contains("is-open")) return;
+        if (event.key === "Escape") closeViewer();
+        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+        if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+      });
+
+      const canvas = document.getElementById("embers");
+      const context = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let frame = 0;
+      let particles = [];
+      const particleCount = Math.min(42, Math.max(22, Math.floor(window.innerWidth / 30)));
+
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        particles = Array.from({ length: particleCount }, function () {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: .45 + Math.random() * 1.15,
+            speed: .08 + Math.random() * .22,
+            phase: Math.random() * Math.PI * 2
+          };
+        });
+      }
+      function drawParticles() {
+        context.clearRect(0, 0, width, height);
+        const time = performance.now() * .00045;
+        particles.forEach(function (particle) {
+          particle.y -= particle.speed;
+          if (particle.y < -4) {
+            particle.y = height + 4;
+            particle.x = Math.random() * width;
+          }
+          context.beginPath();
+          context.fillStyle = "rgba(224, 185, 119, " + (.16 + (Math.sin(time + particle.phase) + 1) * .19).toFixed(3) + ")";
+          context.shadowBlur = particle.radius * 8;
+          context.shadowColor = "rgba(219, 170, 103, .32)";
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fill();
+        });
+        context.shadowBlur = 0;
+        frame = requestAnimationFrame(drawParticles);
+      }
+      function pauseParticles() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      resizeCanvas();
+      if (!reducedMotion) drawParticles();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) pauseParticles();
+        else if (!reducedMotion && !frame) drawParticles();
+      });
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <meta name="description" content="A story written in moments, memories and love. Happy Birthday, Feba.">
+  <title>Project: Her — Happy Birthday, Feba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #090807;
+      --ink-soft: #100e0d;
+      --wine: #3a151b;
+      --wine-light: #62242c;
+      --gold: #d7b77d;
+      --gold-bright: #f0d7a4;
+      --rose: #bd8277;
+      --cream: #f3ede3;
+      --muted: #a9a097;
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+      --page-width: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body.locked { overflow: hidden; }
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 5px;
+    }
+    ::selection { color: var(--ink); background: var(--gold-bright); }
+
+    #embers {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .7;
+    }
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 28px;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(84, 39, 31, .24), transparent 49%),
+        radial-gradient(ellipse at 50% 115%, rgba(74, 25, 30, .34), transparent 52%),
+        #080706;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .intro::before, .intro::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+    .intro::before {
+      inset: 20px;
+      border: 1px solid rgba(215, 183, 125, .13);
+    }
+    .intro::after {
+      width: min(74vw, 680px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(215, 183, 125, .08);
+      border-radius: 50%;
+      box-shadow: 0 0 100px rgba(167, 112, 76, .07), inset 0 0 90px rgba(167, 112, 76, .04);
+    }
+    .intro.is-gone { opacity: 0; visibility: hidden; }
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 700px);
+      text-align: center;
+      animation: intro-arrive 1.4s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 28px;
+      color: var(--gold);
+      font-size: .64rem;
+      font-weight: 600;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 26px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .eyebrow::after { transform: rotate(180deg); }
+    .intro h1 {
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 11vw, 7.9rem);
+      font-weight: 400;
+      letter-spacing: .075em;
+      line-height: 1.05;
+      text-shadow: 0 0 40px rgba(236, 199, 139, .17);
+    }
+    .intro h1 span { color: var(--gold-bright); }
+    .intro-copy {
+      margin: 20px 0 38px;
+      color: #c8bfb2;
+      font-family: var(--serif);
+      font-size: clamp(1rem, 2.8vw, 1.4rem);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: .02em;
+    }
+    .enter-button {
+      position: relative;
+      display: inline-flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 28px;
+      overflow: hidden;
+      border: 1px solid rgba(215, 183, 125, .7);
+      border-radius: 2px;
+      background: rgba(215, 183, 125, .04);
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: color .35s ease, background .35s ease, box-shadow .35s ease;
+    }
+    .enter-button::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: var(--gold);
+      transform: translateX(-102%);
+      transition: transform .42s cubic-bezier(.7,0,.2,1);
+    }
+    .enter-button:hover::before { transform: translateX(0); }
+    .enter-button:hover {
+      color: #1a120c;
+      box-shadow: 0 0 32px rgba(215, 183, 125, .18);
+    }
+    .enter-button span, .enter-button svg { position: relative; z-index: 1; }
+    .intro-bottom {
+      position: absolute;
+      right: 38px;
+      bottom: 34px;
+      left: 38px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(243, 237, 227, .43);
+      font-size: .58rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    main { position: relative; z-index: 2; }
+    .site-nav {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 5;
+      display: flex;
+      width: min(calc(100% - 48px), var(--page-width));
+      height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      margin: auto;
+      border-bottom: 1px solid rgba(243, 237, 227, .12);
+    }
+    .brand {
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: .9rem;
+      letter-spacing: .18em;
+      text-decoration: none;
+    }
+    .nav-note {
+      color: rgba(243, 237, 227, .64);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    .memories-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      padding: 0 18px;
+      border: 1px solid rgba(215,183,125,.78);
+      border-radius: 2px;
+      background: linear-gradient(135deg, rgba(215,183,125,.22), rgba(215,183,125,.1));
+      color: var(--gold-bright);
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(215,183,125,.12), inset 0 0 15px rgba(215,183,125,.05);
+      transition: color .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+    .memories-link svg {
+      width: 13px;
+      height: 13px;
+      flex: 0 0 auto;
+      transition: transform .25s ease;
+    }
+    .memories-link:hover {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1a120c;
+      box-shadow: 0 0 30px rgba(215,183,125,.2);
+      transform: translateY(-1px);
+    }
+    .memories-link:hover svg { transform: translateX(3px); }
+    .memories-link:focus-visible {
+      border-color: var(--gold-bright);
+      background: rgba(215,183,125,.2);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: min(880px, 100svh);
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 128px 24px 108px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      content: "";
+      background:
+        linear-gradient(180deg, rgba(9,8,7,.28) 0%, rgba(9,8,7,.61) 50%, #090807 100%),
+        linear-gradient(90deg, rgba(9,8,7,.55), rgba(9,8,7,.12) 48%, rgba(9,8,7,.58)),
+        url("f8.jpeg") center 43% / cover no-repeat;
+      transform: scale(1.035);
+      animation: hero-drift 24s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: radial-gradient(ellipse at 50% 47%, transparent 0, rgba(9,8,7,.17) 58%, rgba(9,8,7,.72) 100%);
+    }
+    .hero-content { max-width: 880px; }
+    .hero .eyebrow { margin-bottom: 24px; }
+    .hero h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 8.5vw, 7.1rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+      text-shadow: 0 5px 35px rgba(0,0,0,.6);
+    }
+    .hero h2 span {
+      display: block;
+      color: var(--gold-bright);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero h2 span span {
+      display: inline;
+      color: #d78c81;
+      font-family: var(--sans);
+      font-size: .43em;
+      font-style: normal;
+      letter-spacing: 0;
+      text-shadow: 0 0 24px rgba(215, 140, 129, .42);
+      vertical-align: .28em;
+    }
+    .hero-copy {
+      margin: 23px auto 0;
+      color: rgba(243, 237, 227, .82);
+      font-family: var(--serif);
+      font-size: clamp(1.08rem, 2.2vw, 1.42rem);
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .hero-rule {
+      display: block;
+      width: 1px;
+      height: 66px;
+      margin: 48px auto 0;
+      background: linear-gradient(var(--gold), transparent);
+      opacity: .8;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 27px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(243, 237, 227, .52);
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .scroll-cue::after {
+      width: 38px;
+      height: 1px;
+      content: "";
+      background: var(--gold);
+      transform-origin: left;
+      animation: cue-line 2s ease-in-out infinite;
+    }
+
+    .section {
+      width: min(calc(100% - 48px), var(--page-width));
+      margin: 0 auto;
+      padding: 120px 0;
+    }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+    .section-heading .eyebrow { margin-bottom: 16px; }
+    .section-heading h2 {
+      max-width: 700px;
+      margin: 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5.7vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    .section-heading h2 em { color: var(--gold); font-weight: 400; }
+    .section-aside {
+      max-width: 230px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: .79rem;
+      line-height: 1.7;
+    }
+    .gallery-section {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 47%, rgba(76, 31, 32, .16), transparent 65%),
+        transparent;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      align-items: start;
+      gap: 34px 24px;
+    }
+    .photo-card {
+      position: relative;
+      grid-column: span 3;
+      width: 100%;
+      padding: 9px 9px 15px;
+      border: 1px solid rgba(239, 222, 194, .11);
+      background: linear-gradient(145deg, #f3eee5, #e4d8c8);
+      box-shadow: 0 17px 45px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.025);
+      color: #382d26;
+      cursor: zoom-in;
+      text-align: left;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform .55s cubic-bezier(.2,.75,.2,1), box-shadow .55s ease;
+    }
+    .photo-card:hover, .photo-card:focus-visible {
+      z-index: 2;
+      box-shadow: 0 28px 58px rgba(0,0,0,.55), 0 0 34px rgba(215,183,125,.13);
+      transform: translateY(-9px) rotate(0deg) scale(1.025);
+    }
+    .photo-card:nth-child(1) { grid-column: 1 / span 4; --tilt: -2deg; margin-top: 20px; }
+    .photo-card:nth-child(2) { grid-column: 5 / span 3; --tilt: 1.6deg; }
+    .photo-card:nth-child(3) { grid-column: 9 / span 4; --tilt: -1deg; margin-top: 45px; }
+    .photo-card:nth-child(4) { grid-column: 2 / span 3; --tilt: 1.5deg; margin-top: 2px; }
+    .photo-card:nth-child(5) { grid-column: 6 / span 4; --tilt: -1.3deg; margin-top: 36px; }
+    .photo-card:nth-child(6) { grid-column: 10 / span 3; --tilt: 2deg; margin-top: 6px; }
+    .photo-card:nth-child(7) { grid-column: 1 / span 3; --tilt: 1.4deg; margin-top: 30px; }
+    .photo-card:nth-child(8) { grid-column: 4 / span 4; --tilt: -1.8deg; }
+    .photo-card:nth-child(9) { grid-column: 9 / span 3; --tilt: 1.7deg; margin-top: 40px; }
+    .photo-card:nth-child(10) { grid-column: 2 / span 4; --tilt: -1.2deg; margin-top: 8px; }
+    .photo-card:nth-child(11) { grid-column: 7 / span 3; --tilt: 2deg; margin-top: 38px; }
+    .photo-card:nth-child(12) { grid-column: 10 / span 3; --tilt: -1.3deg; margin-top: 2px; }
+    .photo-card:nth-child(13) { grid-column: 5 / span 4; --tilt: 1.1deg; margin-top: 16px; }
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: clamp(205px, 30vw, 390px);
+      object-fit: cover;
+      background: #211b17;
+      filter: saturate(.88) contrast(1.02);
+      transition: filter .55s ease, transform .7s ease;
+    }
+    .photo-card:nth-child(3n) img { height: clamp(240px, 35vw, 440px); }
+    .photo-card:nth-child(4n) img { height: clamp(180px, 25vw, 315px); }
+    .photo-card:hover img { filter: saturate(1.06) contrast(1.04); }
+    .photo-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 3px 0;
+      color: #55483d;
+      font-family: var(--serif);
+      font-size: .86rem;
+      font-style: italic;
+    }
+    .photo-label span:last-child {
+      color: #8d7965;
+      font-family: var(--sans);
+      font-size: .54rem;
+      font-style: normal;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .gallery-note {
+      margin: 49px 0 0;
+      color: rgba(243,237,227,.53);
+      font-size: .67rem;
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .moments-section {
+      position: relative;
+      overflow: hidden;
+      padding: 122px 24px 132px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(100, 34, 41, .32), transparent 55%),
+        linear-gradient(180deg, #100e0d, #160e0e 55%, #100d0b);
+    }
+    .moments-inner { width: min(100%, var(--page-width)); margin: auto; }
+    .moments-section .section-heading { align-items: end; }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .moment-card {
+      position: relative;
+      display: flex;
+      min-height: 245px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 27px 24px;
+      overflow: hidden;
+      border: 1px solid rgba(215, 183, 125, .2);
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+      transition: transform .5s ease, border-color .5s ease, background .5s ease;
+    }
+    .moment-card::before {
+      position: absolute;
+      right: -40px;
+      bottom: -72px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(215,183,125,.09);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 24px rgba(215,183,125,.018), 0 0 0 50px rgba(215,183,125,.012);
+      transition: transform .7s ease;
+    }
+    .moment-card:hover {
+      border-color: rgba(215,183,125,.48);
+      background: linear-gradient(145deg, rgba(121,57,51,.23), rgba(255,255,255,.018));
+      transform: translateY(-7px);
+    }
+    .moment-card:hover::before { transform: scale(1.17); }
+    .moment-number {
+      color: var(--gold);
+      font-size: .62rem;
+      letter-spacing: .18em;
+    }
+    .moment-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 235px;
+      margin: 32px 0 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.7rem);
+      line-height: 1.35;
+    }
+    .moment-card p em { color: var(--gold-bright); font-weight: 400; }
+    .moment-mark {
+      position: absolute;
+      right: 23px;
+      bottom: 15px;
+      color: rgba(215,183,125,.42);
+      font-family: var(--serif);
+      font-size: 2rem;
+    }
+
+    .film-section { padding-top: 130px; padding-bottom: 145px; }
+    .film-heading { text-align: center; }
+    .film-heading .eyebrow { justify-content: center; }
+    .film-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      font-weight: 400;
+      letter-spacing: -.03em;
+    }
+    .film-heading h2 em { color: var(--gold); font-weight: 400; }
+    .film-heading p {
+      margin: 17px auto 42px;
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-style: italic;
+    }
+    .film-frame {
+      position: relative;
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 9px;
+      border: 1px solid rgba(215,183,125,.38);
+      background: linear-gradient(135deg, rgba(215,183,125,.13), rgba(58,21,27,.56) 52%, rgba(215,183,125,.1));
+      box-shadow: 0 35px 100px rgba(0,0,0,.5), 0 0 80px rgba(91,40,39,.2);
+    }
+    .film-frame::before, .film-frame::after {
+      position: absolute;
+      z-index: 2;
+      width: 22px;
+      height: 22px;
+      content: "";
+      pointer-events: none;
+    }
+    .film-frame::before {
+      top: 2px;
+      left: 2px;
+      border-top: 1px solid var(--gold-bright);
+      border-left: 1px solid var(--gold-bright);
+    }
+    .film-frame::after {
+      right: 2px;
+      bottom: 2px;
+      border-right: 1px solid var(--gold-bright);
+      border-bottom: 1px solid var(--gold-bright);
+    }
+    .film-inner {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #050505;
+    }
+    .film-inner video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #050505;
+    }
+    .film-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      border: 1px solid rgba(240,215,164,.8);
+      border-radius: 50%;
+      background: rgba(9,8,7,.52);
+      color: var(--gold-bright);
+      cursor: pointer;
+      backdrop-filter: blur(7px);
+      transform: translate(-50%,-50%);
+      transition: background .3s ease, transform .3s ease, opacity .3s ease;
+    }
+    .film-play:hover { background: rgba(87,39,41,.85); transform: translate(-50%,-50%) scale(1.08); }
+    .film-play svg { width: 22px; height: 22px; margin-left: 4px; }
+    .film-play.is-hidden { opacity: 0; pointer-events: none; }
+    .film-status {
+      min-height: 18px;
+      margin: 13px 0 0;
+      color: var(--rose);
+      font-size: .75rem;
+      text-align: center;
+    }
+    .film-caption {
+      display: flex;
+      width: min(100%, 980px);
+      justify-content: space-between;
+      margin: 15px auto 0;
+      color: rgba(243,237,227,.46);
+      font-size: .59rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .finale {
+      position: relative;
+      display: grid;
+      min-height: 820px;
+      min-height: min(900px, 100svh);
+      place-items: center;
+      overflow: hidden;
+      padding: 120px 24px;
+      background:
+        radial-gradient(ellipse at 50% 55%, rgba(94,35,42,.35), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(120,74,47,.12), transparent 56%),
+        #090807;
+      text-align: center;
+      isolation: isolate;
+    }
+    .finale::before, .finale::after {
+      position: absolute;
+      z-index: -1;
+      inset: 7% 9%;
+      border: 1px solid rgba(215,183,125,.12);
+      content: "";
+      pointer-events: none;
+    }
+    .finale::after { inset: 10% 12%; border-color: rgba(215,183,125,.055); }
+    .finale-content { width: min(100%, 820px); }
+    .finale .eyebrow { justify-content: center; }
+    .finale-quote {
+      max-width: 780px;
+      margin: 25px auto 0;
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5.6vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.21;
+      text-wrap: balance;
+    }
+    .finale-quote em { color: var(--gold-bright); font-weight: 400; }
+    .finale-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 36px 0;
+      color: var(--rose);
+    }
+    .finale-divider::before, .finale-divider::after {
+      width: 50px;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(215,183,125,.55));
+    }
+    .finale-divider::after { transform: rotate(180deg); }
+    .finale-title {
+      margin: 0;
+      color: var(--gold-bright);
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 4vw, 3.15rem);
+      font-weight: 400;
+      letter-spacing: .085em;
+      line-height: 1.3;
+      text-shadow: 0 0 38px rgba(215,183,125,.25);
+    }
+    .finale-heart {
+      display: inline-block;
+      margin-top: 29px;
+      color: #c98279;
+      font-size: 2.5rem;
+      text-shadow: 0 0 27px rgba(205,114,105,.6);
+      animation: heart-beat 1.8s ease-in-out infinite;
+    }
+    .closing-note {
+      margin: 24px 0 0;
+      color: rgba(243,237,227,.51);
+      font-family: var(--serif);
+      font-size: .98rem;
+      font-style: italic;
+      letter-spacing: .03em;
+    }
+    footer {
+      padding: 23px 20px;
+      border-top: 1px solid rgba(243,237,227,.08);
+      color: rgba(243,237,227,.39);
+      font-size: .58rem;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .photo-card.reveal { transform: translateY(28px) rotate(var(--tilt, 0deg)); }
+    .photo-card.reveal.is-visible { transform: rotate(var(--tilt, 0deg)); }
+    .photo-card.reveal.is-visible:hover { transform: translateY(-9px) rotate(0deg) scale(1.025); }
+    .moment-card:nth-child(2), .photo-card:nth-child(4n+2) { transition-delay: .08s; }
+    .moment-card:nth-child(3), .photo-card:nth-child(4n+3) { transition-delay: .16s; }
+    .moment-card:nth-child(4), .photo-card:nth-child(4n) { transition-delay: .24s; }
+    .section-heading.reveal, .film-heading.reveal { transition-delay: .04s; }
+
+    .viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr) 58px;
+      align-items: center;
+      justify-items: center;
+      gap: 8px;
+      padding: 55px 20px 28px;
+      background: rgba(5,4,4,.94);
+      opacity: 0;
+      visibility: hidden;
+      backdrop-filter: blur(15px);
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .viewer.is-open { opacity: 1; visibility: visible; }
+    .viewer-figure {
+      display: grid;
+      max-width: min(100%, 1040px);
+      max-height: 100%;
+      grid-template-rows: minmax(0, 1fr) auto;
+      justify-items: center;
+      gap: 12px;
+      margin: 0;
+    }
+    .viewer-image {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100svh - 135px);
+      object-fit: contain;
+      box-shadow: 0 25px 100px rgba(0,0,0,.6);
+    }
+    .viewer-caption {
+      color: var(--cream);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      text-align: center;
+    }
+    .viewer-count {
+      margin-left: 12px;
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: .65rem;
+      font-style: normal;
+      letter-spacing: .14em;
+    }
+    .viewer-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(243,237,227,.24);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: border-color .2s ease, color .2s ease;
+    }
+    .viewer-close:hover, .viewer-arrow:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .viewer-arrow {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(243,237,227,.24);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: border-color .2s ease, color .2s ease;
+    }
+
+    @keyframes intro-arrive {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes hero-drift { to { transform: scale(1.09); } }
+    @keyframes cue-line { 0%,100% { transform: scaleX(.55); opacity: .45; } 50% { transform: scaleX(1); opacity: 1; } }
+    @keyframes heart-beat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.17); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.1); }
+      52% { transform: scale(1); }
+    }
+    @media (min-width: 1440px) {
+      .hero { min-height: 900px; }
+    }
+    @media (max-width: 760px) {
+      .site-nav { width: calc(100% - 38px); height: 67px; }
+      .nav-note { font-size: .52rem; letter-spacing: .12em; }
+      .nav-right { gap: 0; }
+      .nav-note { display: none; }
+      .memories-link { min-height: 40px; gap: 7px; padding: 0 12px; font-size: .56rem; letter-spacing: .1em; }
+      .hero { min-height: 88svh; padding: 110px 22px 100px; }
+      .hero::before { background-position: center, center, 54% center; }
+      .hero-rule { height: 48px; margin-top: 37px; }
+      .section { width: calc(100% - 38px); padding: 88px 0; }
+      .section-heading { align-items: start; flex-direction: column; margin-bottom: 36px; }
+      .section-aside { max-width: 380px; }
+      .gallery-grid { grid-template-columns: repeat(6, 1fr); gap: 20px 14px; }
+      .photo-card:nth-child(1) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(2) { grid-column: 4 / span 3; margin-top: 30px; }
+      .photo-card:nth-child(3) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(4) { grid-column: 4 / span 3; margin-top: 0; }
+      .photo-card:nth-child(5) { grid-column: 2 / span 4; margin-top: 8px; }
+      .photo-card:nth-child(6) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(7) { grid-column: 4 / span 3; margin-top: 28px; }
+      .photo-card:nth-child(8) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(9) { grid-column: 4 / span 3; margin-top: 24px; }
+      .photo-card:nth-child(10) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(11) { grid-column: 4 / span 3; margin-top: 18px; }
+      .photo-card:nth-child(12) { grid-column: 1 / span 3; margin-top: 0; }
+      .photo-card:nth-child(13) { grid-column: 4 / span 3; margin-top: 28px; }
+      .photo-card img, .photo-card:nth-child(3n) img { height: clamp(190px, 49vw, 340px); }
+      .photo-card:nth-child(4n) img { height: clamp(175px, 44vw, 300px); }
+      .photo-label { font-size: .76rem; }
+      .photo-label span:last-child { font-size: .48rem; }
+      .moments-section { padding: 90px 19px 96px; }
+      .moments-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .moment-card { min-height: 206px; padding: 21px 18px; }
+      .moment-card p { margin-top: 22px; font-size: clamp(1.18rem, 4vw, 1.55rem); }
+      .film-section { padding-top: 95px; padding-bottom: 100px; }
+      .film-frame { padding: 6px; }
+      .film-play { width: 62px; height: 62px; }
+      .finale { min-height: 700px; min-height: min(780px, 94svh); padding: 100px 28px; }
+      .finale::before { inset: 5% 5%; }
+      .finale::after { inset: 8% 8%; }
+      .viewer { grid-template-columns: 42px minmax(0, 1fr) 42px; gap: 5px; padding-right: 9px; padding-left: 9px; }
+      .viewer-arrow { width: 38px; height: 38px; }
+      .viewer-image { max-height: calc(100svh - 145px); }
+    }
+    @media (max-width: 420px) {
+      .intro::before { inset: 12px; }
+      .intro-bottom { right: 24px; bottom: 23px; left: 24px; font-size: .48rem; }
+      .eyebrow { font-size: .55rem; letter-spacing: .25em; }
+      .hero { min-height: 82svh; }
+      .section { width: calc(100% - 30px); }
+      .gallery-grid { gap: 17px 10px; }
+      .photo-card { padding: 6px 6px 11px; }
+      .photo-card img, .photo-card:nth-child(3n) img { height: clamp(162px, 48vw, 225px); }
+      .photo-card:nth-child(4n) img { height: clamp(150px, 42vw, 210px); }
+      .photo-label { gap: 3px; font-size: .66rem; }
+      .photo-label span:last-child { letter-spacing: .06em; }
+      .moment-card { min-height: 190px; padding: 17px 14px; }
+      .moment-card p { font-size: 1.12rem; }
+      .film-caption { font-size: .49rem; letter-spacing: .1em; }
+      .finale { min-height: 680px; }
+      .viewer { grid-template-columns: 34px minmax(0,1fr) 34px; }
+      .viewer-arrow { width: 32px; height: 32px; font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .photo-card.reveal { transform: rotate(var(--tilt, 0deg)); }
+    }
+  </style>
+</head>
+<body class="locked">
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <div class="intro-content">
+      <p class="eyebrow">A one-of-one love story</p>
+      <h1 id="intro-title"><span>HER</span></h1>
+      <p class="intro-copy">A story written in moments, memories and love.</p>
+      <button class="enter-button" id="enterExperience" type="button">
+        <span>Enter experience</span>
+        <svg aria-hidden="true" width="17" height="12" viewBox="0 0 17 12" fill="none">
+          <path d="M1 6h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+      </button>
+    </div>
+    <div class="intro-bottom" aria-hidden="true"><span>Made with love</span><span>For Feba · Always</span></div>
+  </section>
+
+  <main>
+    <nav class="site-nav" aria-label="Page">
+      <a class="brand" href="#home">P: HER</a>
+      <div class="nav-right">
+        <span class="nav-note">A little world, made for you</span>
+        <a class="memories-link" href="memories.html">
+          <span>Our Memories</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero" id="home" tabindex="-1">
+      <div class="hero-content">
+        <p class="eyebrow">For the one who makes it all glow</p>
+        <h2>Happy Birthday,<span>My Love <span aria-hidden="true">♥</span></span></h2>
+        <p class="hero-copy">Some people make life beautiful just by being in it.</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+      </div>
+      <a class="scroll-cue" href="#memories">A story in little moments</a>
+    </header>
+
+    <section class="section gallery-section" id="memories" aria-labelledby="memories-title">
+      <div class="section-heading reveal">
+        <div>
+          <p class="eyebrow">The keepsake collection</p>
+          <h2 id="memories-title">A thousand little reasons<br>to <em>remember.</em></h2>
+        </div>
+        <p class="section-aside">The best moments never ask to be perfect. They just ask to be ours. Tap any photograph to take a closer look.</p>
+      </div>
+      <div class="gallery-grid" id="gallery">
+        <button class="photo-card reveal" type="button" data-index="0" aria-label="Open memory photograph 1">
+          <img src="f1.jpeg" alt="A favorite moment together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>One for the keepsake box</span><span>01 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="1" aria-label="Open memory photograph 2">
+          <img src="f2.jpeg" alt="A lovely memory together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Right where I belong</span><span>02 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="2" aria-label="Open memory photograph 3">
+          <img src="f3.jpeg" alt="A happy day captured together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>A day worth keeping</span><span>03 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="3" aria-label="Open memory photograph 4">
+          <img src="f4.jpeg" alt="A cherished moment from the photo collection" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Little things, forever</span><span>04 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="4" aria-label="Open memory photograph 5">
+          <img src="f5.jpeg" alt="A special moment together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>My favourite kind of day</span><span>05 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="5" aria-label="Open memory photograph 6">
+          <img src="f6.jpeg" alt="A sweet memory together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Just us, just right</span><span>06 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="6" aria-label="Open memory photograph 7">
+          <img src="f8.jpeg" alt="A moment from an adventure together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Somewhere with you</span><span>07 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="7" aria-label="Open memory photograph 8">
+          <img src="fa1.jpeg" alt="A beautiful memory together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>The light in the ordinary</span><span>08 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="8" aria-label="Open memory photograph 9">
+          <img src="fa2.jpeg" alt="A moment to treasure together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Our own little world</span><span>09 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="9" aria-label="Open memory photograph 10">
+          <img src="fa3.jpeg" alt="A favorite photograph from the memories" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Happiness looks like this</span><span>10 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="10" aria-label="Open memory photograph 11">
+          <img src="fa4.jpeg" alt="A cherished day together" loading="lazy" decoding="async">
+          <span class="photo-label"><span>One more, for always</span><span>11 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="11" aria-label="Open memory photograph 12">
+          <img src="fa5.jpeg" alt="A moment filled with love" loading="lazy" decoding="async">
+          <span class="photo-label"><span>Here, with you</span><span>12 / 13</span></span>
+        </button>
+        <button class="photo-card reveal" type="button" data-index="12" aria-label="Open memory photograph 13">
+          <img src="fa6.jpeg" alt="A beautiful memory to keep close" loading="lazy" decoding="async">
+          <span class="photo-label"><span>And all the moments still to come</span><span>13 / 13</span></span>
+        </button>
+      </div>
+      <p class="gallery-note reveal">Every photograph, a little piece of us</p>
+    </section>
+
+    <section class="moments-section" aria-labelledby="moments-title">
+      <div class="moments-inner">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">The things I hope you know</p>
+            <h2 id="moments-title">Our little <em>moments.</em></h2>
+          </div>
+          <p class="section-aside">Not grand gestures. Just the quiet, lovely truths that make every day feel like ours.</p>
+        </div>
+        <div class="moments-grid">
+          <article class="moment-card reveal">
+            <span class="moment-number">A NOTE TO KEEP · 01</span>
+            <p>Every moment with you is <em>special.</em></p>
+            <span class="moment-mark" aria-hidden="true">“</span>
+          </article>
+          <article class="moment-card reveal">
+            <span class="moment-number">A NOTE TO KEEP · 02</span>
+            <p>Your smile makes <em>everything better.</em></p>
+            <span class="moment-mark" aria-hidden="true">“</span>
+          </article>
+          <article class="moment-card reveal">
+            <span class="moment-number">A NOTE TO KEEP · 03</span>
+            <p>Some memories are made to <em>stay.</em></p>
+            <span class="moment-mark" aria-hidden="true">“</span>
+          </article>
+          <article class="moment-card reveal">
+            <span class="moment-number">A NOTE TO KEEP · 04</span>
+            <p>You make ordinary days <em>extraordinary.</em></p>
+            <span class="moment-mark" aria-hidden="true">“</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section film-section" aria-labelledby="film-title">
+      <div class="film-heading reveal">
+        <p class="eyebrow">A little moving picture</p>
+        <h2 id="film-title">Moments in <em>motion.</em></h2>
+        <p>Press play. Stay a little while.</p>
+      </div>
+      <div class="film-frame reveal">
+        <div class="film-inner">
+          <video id="memoryFilm" controls playsinline preload="none" poster="fa1.jpeg" aria-label="A birthday video memory">
+            <source src="fa7.mp4" type="video/mp4">
+            Your browser does not support embedded video. Please open fa7.mp4 in a video player.
+          </video>
+          <button class="film-play" id="filmPlay" type="button" aria-label="Play birthday memory video">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .7.8 1.1 1.4.7l11-7.2a.8.8 0 0 0 0-1.4l-11-7.2A.8.8 0 0 0 7 4.8Z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="film-status" id="filmStatus" role="status" aria-live="polite"></p>
+      <div class="film-caption"><span>A memory, just for us</span><span> Her · Reel 01</span></div>
+    </section>
+
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="finale-content reveal">
+        <p class="eyebrow">And if I could give you one thing</p>
+        <p class="finale-quote">“Of all the beautiful things life has given me, <em>you will always be my favourite.</em>”</p>
+        <div class="finale-divider" aria-hidden="true"><span>✦</span></div>
+        <h2 class="finale-title" id="finale-title">HAPPY BIRTHDAY,<br>MY LOVE! <span aria-hidden="true">♥</span></h2>
+        <span class="finale-heart" aria-hidden="true">♥</span>
+        <p class="closing-note">Here’s to every beautiful moment still waiting for us.</p>
+      </div>
+    </section>
+    <footer>Made for Feba, with all my love ·  Her</footer>
+  </main>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+    <button class="viewer-close" id="viewerClose" type="button" aria-label="Close photo viewer">×</button>
+    <button class="viewer-arrow" id="viewerPrev" type="button" aria-label="Previous photograph">‹</button>
+    <figure class="viewer-figure">
+      <img class="viewer-image" id="viewerImage" alt="">
+      <figcaption class="viewer-caption"><span id="viewerCaption"></span><span class="viewer-count" id="viewerCount"></span></figcaption>
+    </figure>
+    <button class="viewer-arrow" id="viewerNext" type="button" aria-label="Next photograph">›</button>
+  </div>
+
+    <script>
+    (function () {
+      "use strict";
+
+      const body = document.body;
+      const intro = document.getElementById("intro");
+      const enterButton = document.getElementById("enterExperience");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      enterButton.addEventListener("click", function () {
+        intro.classList.add("is-gone");
+        body.classList.remove("locked");
+        window.setTimeout(function () {
+          intro.setAttribute("aria-hidden", "true");
+          document.getElementById("home").focus({ preventScroll: true });
+        }, 1000);
+      });
+
+      const revealItems = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      } else {
+        revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+      }
+
+      const photoCards = Array.from(document.querySelectorAll(".photo-card"));
+      const viewer = document.getElementById("viewer");
+      const viewerImage = document.getElementById("viewerImage");
+      const viewerCaption = document.getElementById("viewerCaption");
+      const viewerCount = document.getElementById("viewerCount");
+      const viewerClose = document.getElementById("viewerClose");
+      let activePhoto = 0;
+      let previouslyFocused = null;
+
+      function showPhoto(index) {
+        activePhoto = (index + photoCards.length) % photoCards.length;
+        const card = photoCards[activePhoto];
+        const image = card.querySelector("img");
+        const label = card.querySelector(".photo-label span:first-child");
+        viewerImage.src = image.src;
+        viewerImage.alt = image.alt;
+        viewerCaption.textContent = label.textContent;
+        viewerCount.textContent = String(activePhoto + 1).padStart(2, "0") + " / " + String(photoCards.length).padStart(2, "0");
+      }
+      function openViewer(index) {
+        previouslyFocused = document.activeElement;
+        showPhoto(index);
+        viewer.classList.add("is-open");
+        viewer.setAttribute("aria-hidden", "false");
+        body.classList.add("locked");
+        viewerClose.focus();
+      }
+      function closeViewer() {
+        viewer.classList.remove("is-open");
+        viewer.setAttribute("aria-hidden", "true");
+        body.classList.remove("locked");
+        if (previouslyFocused && typeof previouslyFocused.focus === "function") previouslyFocused.focus();
+      }
+      photoCards.forEach(function (card) {
+        card.addEventListener("click", function () { openViewer(Number(card.dataset.index)); });
+      });
+      viewerClose.addEventListener("click", closeViewer);
+      document.getElementById("viewerPrev").addEventListener("click", function () { showPhoto(activePhoto - 1); });
+      document.getElementById("viewerNext").addEventListener("click", function () { showPhoto(activePhoto + 1); });
+      viewer.addEventListener("click", function (event) {
+        if (event.target === viewer) closeViewer();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (!viewer.classList.contains("is-open")) return;
+        if (event.key === "Escape") closeViewer();
+        if (event.key === "ArrowLeft") showPhoto(activePhoto - 1);
+        if (event.key === "ArrowRight") showPhoto(activePhoto + 1);
+      });
+
+      const film = document.getElementById("memoryFilm");
+      const filmPlay = document.getElementById("filmPlay");
+      const filmStatus = document.getElementById("filmStatus");
+      filmPlay.addEventListener("click", function () {
+        filmStatus.textContent = "";
+        film.play().catch(function (error) {
+          if (error.name === "AbortError") return;
+          filmStatus.textContent = "The video could not be played. Try using the player controls or opening fa7.mp4 directly.";
+          console.error("Birthday video playback failed:", error);
+        });
+      });
+      film.addEventListener("playing", function () {
+        filmStatus.textContent = "";
+        filmPlay.classList.add("is-hidden");
+      });
+      film.addEventListener("pause", function () { filmPlay.classList.remove("is-hidden"); });
+      film.addEventListener("ended", function () { filmPlay.classList.remove("is-hidden"); });
+      film.addEventListener("error", function () {
+        filmStatus.textContent = "The video could not be loaded. Check that fa7.mp4 is beside bdayweb.html.";
+      });
+
+      const canvas = document.getElementById("embers");
+      const context = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let animationFrame = 0;
+      const particleCount = Math.min(54, Math.max(24, Math.floor(window.innerWidth / 24)));
+
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        particles = Array.from({ length: particleCount }, function () {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: .45 + Math.random() * 1.25,
+            speed: .08 + Math.random() * .24,
+            phase: Math.random() * Math.PI * 2,
+            drift: (Math.random() - .5) * .12
+          };
+        });
+      }
+      function drawEmbers() {
+        context.clearRect(0, 0, width, height);
+        const time = performance.now() * .00045;
+        particles.forEach(function (particle) {
+          particle.y -= particle.speed;
+          particle.x += particle.drift;
+          if (particle.y < -4) {
+            particle.y = height + 4;
+            particle.x = Math.random() * width;
+          }
+          if (particle.x < -4) particle.x = width + 4;
+          if (particle.x > width + 4) particle.x = -4;
+          const glow = .18 + (Math.sin(time + particle.phase) + 1) * .25;
+          context.beginPath();
+          context.fillStyle = "rgba(224, 185, 119, " + glow.toFixed(3) + ")";
+          context.shadowBlur = particle.radius * 8;
+          context.shadowColor = "rgba(219, 170, 103, .34)";
+          context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          context.fill();
+        });
+        context.shadowBlur = 0;
+        animationFrame = window.requestAnimationFrame(drawEmbers);
+      }
+      function stopEmbers() {
+        if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }
+      resizeCanvas();
+      if (!reducedMotion) drawEmbers();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopEmbers();
+        else if (!reducedMotion && !animationFrame) drawEmbers();
+      });
+    }());
+  </script>
+
+</body>
+</html>
