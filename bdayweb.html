@@ -180,18 +180,26 @@
 
     main { position: relative; z-index: 2; }
     .site-nav {
-      position: absolute;
+      position: fixed;
       top: 0;
       right: 0;
       left: 0;
       z-index: 5;
       display: flex;
-      width: min(calc(100% - 48px), var(--page-width));
+      width: 100%;
       height: 78px;
       align-items: center;
       justify-content: space-between;
       margin: auto;
-      border-bottom: 1px solid rgba(243, 237, 227, .12);
+      padding: 0 max(24px, calc((100% - var(--page-width)) / 2));
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      transition: background-color .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+    }
+    .site-nav.is-scrolled {
+      border-bottom-color: rgba(243, 237, 227, .12);
+      background: rgba(9, 8, 7, .88);
+      backdrop-filter: blur(14px);
     }
     .brand {
       color: var(--gold-bright);
@@ -210,6 +218,40 @@
       display: flex;
       align-items: center;
       gap: 25px;
+    }
+    .music-toggle {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px;
+      border: 1px solid rgba(215,183,125,.42);
+      border-radius: 2px;
+      background: rgba(215,183,125,.055);
+      color: var(--gold-bright);
+      cursor: pointer;
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+    .music-toggle[hidden] { display: none; }
+    .music-toggle svg { width: 15px; height: 15px; }
+    .music-toggle:hover, .music-toggle.is-playing {
+      border-color: var(--gold-bright);
+      background: rgba(215,183,125,.16);
+    }
+    .music-status {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      max-width: min(320px, calc(100vw - 32px));
+      color: #e4a29a;
+      font-size: .65rem;
+      line-height: 1.5;
+      text-align: right;
     }
     .memories-link {
       display: inline-flex;
@@ -828,11 +870,12 @@
       .hero { min-height: 900px; }
     }
     @media (max-width: 760px) {
-      .site-nav { width: calc(100% - 38px); height: 67px; }
+      .site-nav { width: 100%; height: 67px; padding-right: 19px; padding-left: 19px; }
       .nav-note { font-size: .52rem; letter-spacing: .12em; }
-      .nav-right { gap: 0; }
+      .nav-right { gap: 8px; }
       .nav-note { display: none; }
       .memories-link { min-height: 40px; gap: 7px; padding: 0 12px; font-size: .56rem; letter-spacing: .1em; }
+      .music-toggle { min-height: 40px; gap: 6px; padding: 0 10px; font-size: .53rem; }
       .hero { min-height: 88svh; padding: 110px 22px 100px; }
       .hero::before { background-position: center, center, 54% center; }
       .hero-rule { height: 48px; margin-top: 37px; }
@@ -904,11 +947,12 @@
 </head>
 <body class="locked">
   <canvas id="embers" aria-hidden="true"></canvas>
+  <audio id="backgroundMusic" src="bg.mp3" preload="none" loop></audio>
 
   <section class="intro" id="intro" aria-labelledby="intro-title">
     <div class="intro-content">
       <p class="eyebrow">A one-of-one love story</p>
-      <h1 id="intro-title"><span>HER</span></h1>
+      <h1 id="intro-title">PROJECT:<br><span>HER</span></h1>
       <p class="intro-copy">A story written in moments, memories and love.</p>
       <button class="enter-button" id="enterExperience" type="button">
         <span>Enter experience</span>
@@ -925,6 +969,15 @@
       <a class="brand" href="#home">P: HER</a>
       <div class="nav-right">
         <span class="nav-note">A little world, made for you</span>
+        <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M8 14.5V4.8l8-1.6v9.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="5.8" cy="14.8" rx="2.4" ry="1.7" stroke="currentColor" stroke-width="1.4" />
+            <ellipse cx="13.8" cy="12.5" rx="2.4" ry="1.7" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+          <span>Music</span>
+        </button>
+        <span class="music-status" id="musicStatus" role="status" aria-live="polite"></span>
         <a class="memories-link" href="memories.html">
           <span>Our Memories</span>
           <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
@@ -1061,7 +1114,7 @@
         </div>
       </div>
       <p class="film-status" id="filmStatus" role="status" aria-live="polite"></p>
-      <div class="film-caption"><span>A memory, just for us</span><span> Her · Reel 01</span></div>
+      <div class="film-caption"><span>A memory, just for us</span><span>Project: Her · Reel 01</span></div>
     </section>
 
     <section class="finale" aria-labelledby="finale-title">
@@ -1074,7 +1127,7 @@
         <p class="closing-note">Here’s to every beautiful moment still waiting for us.</p>
       </div>
     </section>
-    <footer>Made for Feba, with all my love ·  Her</footer>
+    <footer>Made for Feba, with all my love · Project: Her</footer>
   </main>
 
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
@@ -1094,11 +1147,66 @@
       const body = document.body;
       const intro = document.getElementById("intro");
       const enterButton = document.getElementById("enterExperience");
+      const siteNav = document.querySelector(".site-nav");
+      const backgroundMusic = document.getElementById("backgroundMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicStatus = document.getElementById("musicStatus");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let musicWanted = false;
+      let filmIsPlaying = false;
+      let resumeMusicAfterFilm = false;
+
+      function updateSiteNav() {
+        siteNav.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+
+      window.addEventListener("scroll", updateSiteNav, { passive: true });
+      updateSiteNav();
+
+      function updateMusicToggle() {
+        musicToggle.setAttribute("aria-pressed", String(musicWanted));
+        musicToggle.setAttribute("aria-label", musicWanted ? "Pause background music" : "Play background music");
+        musicToggle.querySelector("span").textContent = musicWanted ? "Music on" : "Music";
+        musicToggle.classList.toggle("is-playing", musicWanted && !backgroundMusic.paused);
+      }
+
+      function playBackgroundMusic() {
+        musicWanted = true;
+        if (filmIsPlaying) {
+          resumeMusicAfterFilm = true;
+          updateMusicToggle();
+          return;
+        }
+
+        updateMusicToggle();
+        const playback = backgroundMusic.play();
+        if (playback && typeof playback.catch === "function") {
+          playback.catch(function (error) {
+            if (error.name === "AbortError" || !musicWanted) return;
+            musicWanted = false;
+            resumeMusicAfterFilm = false;
+            updateMusicToggle();
+            musicStatus.textContent = backgroundMusic.error
+              ? "Background music could not load. Check that bg.mp3 is beside bdayweb.html."
+              : "Playback was blocked. Tap Music to try again.";
+            console.error("Background music playback failed:", error);
+          });
+        }
+      }
+
+      function resumeMusicWhenFilmStops() {
+        filmIsPlaying = false;
+        if (!resumeMusicAfterFilm || !musicWanted) return;
+        resumeMusicAfterFilm = false;
+        playBackgroundMusic();
+      }
 
       enterButton.addEventListener("click", function () {
         intro.classList.add("is-gone");
         body.classList.remove("locked");
+        musicStatus.textContent = "";
+        musicToggle.hidden = false;
+        playBackgroundMusic();
         window.setTimeout(function () {
           intro.setAttribute("aria-hidden", "true");
           document.getElementById("home").focus({ preventScroll: true });
@@ -1172,10 +1280,38 @@
       const film = document.getElementById("memoryFilm");
       const filmPlay = document.getElementById("filmPlay");
       const filmStatus = document.getElementById("filmStatus");
+      musicToggle.addEventListener("click", function () {
+        musicStatus.textContent = "";
+        if (musicWanted) {
+          musicWanted = false;
+          resumeMusicAfterFilm = false;
+          backgroundMusic.pause();
+          updateMusicToggle();
+          return;
+        }
+        playBackgroundMusic();
+      });
+      backgroundMusic.addEventListener("error", function () {
+        musicWanted = false;
+        resumeMusicAfterFilm = false;
+        updateMusicToggle();
+        musicStatus.textContent = "Background music could not load. Check that bg.mp3 is beside bdayweb.html.";
+        console.error("Background music file failed to load:", backgroundMusic.error);
+      });
+      backgroundMusic.addEventListener("play", updateMusicToggle);
+      backgroundMusic.addEventListener("pause", updateMusicToggle);
+      film.addEventListener("play", function () {
+        filmIsPlaying = true;
+        resumeMusicAfterFilm = musicWanted;
+        if (resumeMusicAfterFilm) backgroundMusic.pause();
+      });
+      film.addEventListener("pause", resumeMusicWhenFilmStops);
+      film.addEventListener("ended", resumeMusicWhenFilmStops);
       filmPlay.addEventListener("click", function () {
         filmStatus.textContent = "";
         film.play().catch(function (error) {
           if (error.name === "AbortError") return;
+          resumeMusicWhenFilmStops();
           filmStatus.textContent = "The video could not be played. Try using the player controls or opening fa7.mp4 directly.";
           console.error("Birthday video playback failed:", error);
         });
@@ -1187,6 +1323,7 @@
       film.addEventListener("pause", function () { filmPlay.classList.remove("is-hidden"); });
       film.addEventListener("ended", function () { filmPlay.classList.remove("is-hidden"); });
       film.addEventListener("error", function () {
+        resumeMusicWhenFilmStops();
         filmStatus.textContent = "The video could not be loaded. Check that fa7.mp4 is beside bdayweb.html.";
       });
 
