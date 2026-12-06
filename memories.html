@@ -697,7 +697,7 @@
             musicWanted = false;
             updateMusicToggle();
             if (error.name === "NotAllowedError") {
-              musicStatus.textContent = "Tap Music to start playback.";
+              musicStatus.textContent = "Tap Music or anywhere on the page to start playback.";
             } else {
               musicStatus.textContent = "Background music could not load. Check that bg.mp3 is beside memories.html.";
               console.error("Memories background music failed:", error);
@@ -714,7 +714,10 @@
       }
 
       function startMusicAfterInteraction() {
-        if (!musicPausedByUser && backgroundMusic.paused) startBackgroundMusic();
+        if (!musicPausedByUser && backgroundMusic.paused) {
+          musicStatus.textContent = "";
+          startBackgroundMusic();
+        }
       }
 
       function selectYear(year) {
@@ -870,6 +873,9 @@
           startBackgroundMusic();
         }
       });
+      document.addEventListener("pointerdown", function (event) {
+        if (!musicToggle.contains(event.target)) startMusicAfterInteraction();
+      }, { passive: true });
       backgroundMusic.addEventListener("error", function () {
         musicWanted = false;
         updateMusicToggle();
